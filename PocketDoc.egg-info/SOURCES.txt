@@ -1,0 +1,8 @@
+README.md
+setup.py
+PocketDoc.egg-info/PKG-INFO
+PocketDoc.egg-info/SOURCES.txt
+PocketDoc.egg-info/dependency_links.txt
+PocketDoc.egg-info/top_level.txt
+src/__init__.py
+src/helper.py
