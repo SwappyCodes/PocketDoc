@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PocketDoc</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">PocketDoc</div>
+    <div class="chat-messages" id="messages"></div>
+    <form id="chat-form" class="chat-form">
+      <input type="text" id="msg" placeholder="Ask a medical question..." autocomplete="off" required />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("chat-form");
+    const input = document.getElementById("msg");
+    const messages = document.getElementById("messages");
+
+    function addMessage(text, sender) {
+      const bubble = document.createElement("div");
+      bubble.className = "bubble " + sender;
+      bubble.textContent = text;
+      messages.appendChild(bubble);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = input.value.trim();
+      if (!msg) return;
+      addMessage(msg, "user");
+      input.value = "";
+
+      const res = await fetch("/get", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: "msg=" + encodeURIComponent(msg),
+      });
+      const data = await res.json();
+      addMessage(data.answer, "bot");
+    });
+  </script>
+</body>
+</html>
