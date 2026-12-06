@@ -36,6 +36,10 @@ PINECONE_API_ENV = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 ```
 
 
+### Add your medical PDF documents to the `Data/` directory
+
+These are the source documents that get embedded and indexed for retrieval.
+
 ### Download the quantize model from the link provided in model folder & keep the model in the model directory:
 
 ```ini

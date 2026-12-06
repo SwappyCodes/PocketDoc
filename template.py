@@ -7,10 +7,11 @@ logging.basicConfig(level=logging.INFO, format='[%(asctime)s]: %(message)s')
 list_of_files = [
     "src/__init__.py",
     "src/helper.py",
-    "srcc/prompt.py"
+    "src/prompt.py",
     ".env",
     "setup.py",
     "app.py",
+    "store_index.py",
     "research/trials.ipynb",
 ]
 
